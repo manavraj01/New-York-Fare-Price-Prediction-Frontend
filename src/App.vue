@@ -170,7 +170,9 @@ export default {
   }
 
   try {
-    const res = await fetch('https://new-york-taxi-fare-prediction-backend.onrender.com/predict', {
+    const backendUrl = import.meta.env.VITE_BACKEND_URL
+
+   const res = await fetch(`${backendUrl}/predict`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
